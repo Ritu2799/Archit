@@ -109,6 +109,14 @@ def preprocess_orderbook_csv(df: pd.DataFrame, seq_size: int = 128) -> torch.Ten
     Output: [num_sequences, seq_size, 40] tensor
     """
     try:
+        # Convert numeric columns
+        numeric_cols = ['bid_qty', 'bid_price', 'ask_price', 'ask_qty']
+        for col in numeric_cols:
+            df[col] = pd.to_numeric(df[col], errors='coerce')
+        
+        # Drop rows with NaN values
+        df = df.dropna()
+        
         # Sort by timestamp
         df = df.sort_values('timestamp').reset_index(drop=True)
         
