@@ -44,6 +44,9 @@ def load_models():
         # Extract hyperparameters from checkpoint
         tlob_params = tlob_checkpoint['hyper_parameters']
         
+        # Get num_features from checkpoint
+        num_features_tlob = tlob_params.get('num_features', 40)
+        
         tlob_model = Engine(
             seq_size=tlob_params.get('seq_size', 128),
             horizon=tlob_params.get('horizon', 10),
@@ -54,9 +57,9 @@ def load_models():
             lr=tlob_params.get('lr', 0.0001),
             optimizer=tlob_params.get('optimizer', 'Adam'),
             dir_ckpt='inference',
-            hidden_dim=tlob_params.get('hidden_dim', 144),
+            hidden_dim=tlob_params.get('hidden_dim', 40),
             num_layers=tlob_params.get('num_layers', 4),
-            num_features=144,
+            num_features=num_features_tlob,
             dataset_type='FI_2010',
             num_heads=tlob_params.get('num_heads', 1),
             is_sin_emb=tlob_params.get('is_sin_emb', True),
