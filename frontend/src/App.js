@@ -8,7 +8,8 @@ function App() {
   const [error, setError] = useState(null);
   const [dragActive, setDragActive] = useState(false);
 
-  const backendUrl = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+  // Use environment variable or default to empty string (same origin with /api prefix)
+  const backendUrl = process.env.REACT_APP_BACKEND_URL || '';
 
   const handleDrag = (e) => {
     e.preventDefault();
