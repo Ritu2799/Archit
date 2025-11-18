@@ -2,6 +2,7 @@
   "name": "orderbook-prediction-frontend",
   "version": "0.1.0",
   "private": true,
+  "proxy": "http://localhost:8001",
   "dependencies": {
     "autoprefixer": "^10.4.0",
     "postcss": "^8.4.0",
