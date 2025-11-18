@@ -236,10 +236,18 @@ async def predict(file: UploadFile = File(...)):
             tlob_probs = torch.softmax(tlob_output, dim=1)
             tlob_preds = torch.argmax(tlob_probs, dim=1)
         
+        # Convert to numpy and ensure JSON-compliant values
+        tlob_preds_np = tlob_preds.cpu().numpy()
+        tlob_probs_np = tlob_probs.cpu().numpy()
+        
+        # Replace any non-finite values
+        tlob_preds_np = np.nan_to_num(tlob_preds_np, nan=1, posinf=1, neginf=1).astype(int)
+        tlob_probs_np = np.nan_to_num(tlob_probs_np, nan=0.33, posinf=1.0, neginf=0.0)
+        
         results['tlob'] = {
-            'predictions': tlob_preds.cpu().numpy().tolist(),
-            'probabilities': tlob_probs.cpu().numpy().tolist(),
-            'num_predictions': len(tlob_preds),
+            'predictions': tlob_preds_np.tolist(),
+            'probabilities': tlob_probs_np.tolist(),
+            'num_predictions': int(len(tlob_preds)),
             'class_names': ['Up', 'Stationary', 'Down']
         }
         
