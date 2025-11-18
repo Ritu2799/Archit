@@ -106,7 +106,7 @@ def preprocess_orderbook_csv(df: pd.DataFrame, seq_size: int = 128) -> torch.Ten
     """
     Convert orderbook CSV to model input format
     Input CSV columns: timestamp, symbol, bid_qty, bid_price, ask_price, ask_qty
-    Output: [num_sequences, seq_size, 144] tensor
+    Output: [num_sequences, seq_size, 40] tensor
     """
     try:
         # Sort by timestamp
@@ -136,14 +136,10 @@ def preprocess_orderbook_csv(df: pd.DataFrame, seq_size: int = 128) -> torch.Ten
             asks = asks[:10]
             
             # Flatten: [bid_price_1, bid_qty_1, ask_price_1, ask_qty_1, ...]
+            # FI-2010 uses 40 LOB features (10 levels x 4 values per level)
             snapshot_features = []
             for i in range(10):
                 snapshot_features.extend([bids[i, 0], bids[i, 1], asks[i, 0], asks[i, 1]])
-            
-            # FI-2010 format uses 144 features (40 LOB features + 104 derived features)
-            # For simplicity, we'll use the 40 LOB features and pad with zeros
-            if len(snapshot_features) == 40:
-                snapshot_features.extend([0.0] * 104)  # Pad to 144 features
             
             features.append(snapshot_features)
         
