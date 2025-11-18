@@ -154,8 +154,17 @@ def preprocess_orderbook_csv(df: pd.DataFrame, seq_size: int = 128) -> torch.Ten
         # Convert to numpy array
         features_array = np.array(features, dtype=np.float32)
         
+        # Replace any inf or nan values
+        features_array = np.nan_to_num(features_array, nan=0.0, posinf=1e6, neginf=-1e6)
+        
         # Normalize
-        features_array = (features_array - features_array.mean(axis=0)) / (features_array.std(axis=0) + 1e-8)
+        mean = features_array.mean(axis=0)
+        std = features_array.std(axis=0)
+        std = np.where(std < 1e-8, 1.0, std)  # Prevent division by zero
+        features_array = (features_array - mean) / std
+        
+        # Final check for any remaining non-finite values
+        features_array = np.nan_to_num(features_array, nan=0.0, posinf=0.0, neginf=0.0)
         
         # Create sequences
         sequences = []
