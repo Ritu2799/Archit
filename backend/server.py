@@ -75,6 +75,9 @@ def load_models():
         
         mlplob_params = mlplob_checkpoint['hyper_parameters']
         
+        # Get num_features from checkpoint
+        num_features_mlplob = mlplob_params.get('num_features', 40)
+        
         mlplob_model = Engine(
             seq_size=mlplob_params.get('seq_size', 384),
             horizon=mlplob_params.get('horizon', 10),
@@ -85,9 +88,9 @@ def load_models():
             lr=mlplob_params.get('lr', 0.0003),
             optimizer=mlplob_params.get('optimizer', 'Adam'),
             dir_ckpt='inference',
-            hidden_dim=mlplob_params.get('hidden_dim', 144),
+            hidden_dim=mlplob_params.get('hidden_dim', 40),
             num_layers=mlplob_params.get('num_layers', 3),
-            num_features=144,
+            num_features=num_features_mlplob,
             dataset_type='FI_2010',
             len_test_dataloader=1
         )
