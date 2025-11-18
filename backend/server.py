@@ -157,7 +157,7 @@ def preprocess_orderbook_csv(df: pd.DataFrame, seq_size: int = 128) -> torch.Ten
         if len(sequences) == 0:
             # Not enough data, create a single sequence with padding
             if len(features_array) > 0:
-                padded = np.zeros((seq_size, 144), dtype=np.float32)
+                padded = np.zeros((seq_size, 40), dtype=np.float32)
                 padded[:len(features_array)] = features_array
                 sequences.append(padded)
             else:
